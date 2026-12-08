@@ -1,4 +1,3 @@
-
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -6,7 +5,7 @@ const path = require('path');
 const app = express();
 
 const PORT = 3000;
-
+   
 // Home route
 app.get(['/', '/home'], (req, res) => {
     fs.readFile(path.join(__dirname, 'views/index.html'), 'utf8', (err, data) => {
