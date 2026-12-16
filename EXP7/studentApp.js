@@ -1,25 +1,16 @@
 const express = require('express');
 const mongoose = require('mongoose');
-const cors = require('cors');
 
 const app = express();
-
-// Enable CORS for your Live Server frontend
-app.use(cors({
-    origin: 'http://127.0.0.1:5500',
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['Content-Type']
-}));
-
 app.use(express.json());
 
-// MongoDB se connect
+// MongoDB connect
 mongoose
   .connect('mongodb://localhost:27017/studentDB')
   .then(() => console.log('MongoDB connected'))
   .catch((err) => console.log('MongoDB error:', err.message));
 
-// Student ka schema aur model
+//schema
 const studentSchema = new mongoose.Schema({
   name: String,
   age: Number,
@@ -27,13 +18,13 @@ const studentSchema = new mongoose.Schema({
 });
 const Student = mongoose.model('Student', studentSchema, 'students');
 
-// Sab students dekho
+// read all
 app.get('/students', async (req, res) => {
   const students = await Student.find();
   res.json(students);
 });
 
-// Ek student dekho
+// read a student
 app.get('/students/:id', async (req, res) => {
   try {
     const student = await Student.findById(req.params.id);
@@ -44,13 +35,13 @@ app.get('/students/:id', async (req, res) => {
   }
 });
 
-// Naya student add karo
+//add
 app.post('/students', async (req, res) => {
   const student = await Student.create(req.body);
   res.status(201).json(student);
 });
 
-// Student update karo
+//update
 app.put('/students/:id', async (req, res) => {
   try {
     const student = await Student.findByIdAndUpdate(req.params.id, req.body, { new: true });
@@ -61,7 +52,7 @@ app.put('/students/:id', async (req, res) => {
   }
 });
 
-// Student delete karo
+// delete
 app.delete('/students/:id', async (req, res) => {
   try {
     const student = await Student.findByIdAndDelete(req.params.id);
