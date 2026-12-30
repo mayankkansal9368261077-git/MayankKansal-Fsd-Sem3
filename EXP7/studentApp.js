@@ -1,5 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const path = require('path');
 
 const app = express();
 app.use(express.json());
@@ -17,6 +18,11 @@ const studentSchema = new mongoose.Schema({
   course: String,
 });
 const Student = mongoose.model('Student', studentSchema, 'students');
+
+// 2. Serve index.html on http://localhost:5000
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 // read all
 app.get('/students', async (req, res) => {
