@@ -1,0 +1,12 @@
+const express = require('express');
+const { protect } = require('../middleware/authMiddleware');
+const c = require('../controllers/reportController');
+const router = express.Router();
+router.use(protect);
+router.get('/summary', c.summary);
+router.get('/monthly', c.monthly);
+router.get('/top-products', c.topProducts);
+router.get('/low-stock', c.lowStock);
+router.get('/stock-value', c.stockValue);
+router.get('/transactions', c.transactions);
+module.exports = router;

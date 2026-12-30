@@ -1,0 +1,11 @@
+const express = require('express');
+const { protect } = require('../middleware/authMiddleware');
+const c = require('../controllers/partyController');
+const router = express.Router();
+router.use(protect);
+router.get('/', c.getSuppliers);
+router.post('/', c.createSupplier);
+router.get('/:id', c.getSupplier);
+router.put('/:id', c.updateSupplier);
+router.delete('/:id', c.deleteSupplier);
+module.exports = router;
